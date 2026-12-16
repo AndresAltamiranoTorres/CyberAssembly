@@ -42,6 +42,9 @@ public class RobotTask implements Runnable {
                 int numeroEstacion = centralSoldadura.ocuparEstacion();
 
                 try {
+                    // Pausamos un rato para que se vea en las pruebas
+                    Thread.sleep(2000);
+
                     // 4. Firmar certificado
                     tablaRegistradora.firmarCertificado();
 
@@ -49,7 +52,7 @@ public class RobotTask implements Runnable {
                     cochesFinalizados++;
 
                     System.out.println("Robot " + idRobot +
-                            " ha finalizado un coche con batería " + bateria);
+                            " ha finalizado un coche.");
                 } finally {
                     centralSoldadura.liberarEstacion(numeroEstacion);
                 }

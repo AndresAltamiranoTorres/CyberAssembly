@@ -1,6 +1,7 @@
 package cat.altamirano.tasks;
 
 import cat.altamirano.model.CintaTransportadora;
+
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class AGVTask implements Runnable {
@@ -29,8 +30,8 @@ public class AGVTask implements Runnable {
                 cinta.producirBaterias(bateria);
                 bateriasProducidas.incrementAndGet();
 
-                // 3. Esperamos un tiempo (2 Segundos)
-                Thread.sleep(2000);
+                // 3. Esperamos un tiempo (1 Segundos)
+                Thread.sleep(500);
 
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();

@@ -86,4 +86,28 @@ public class CintaTransportadora {
     }
 
 
+    /**
+     * Obtiene el número actual de baterías en la cinta.
+     *
+     * @return número de baterías disponibles.
+     */
+    public int getBateriasActuales() {
+        lock.lock();
+
+        try {
+            return baterias.size();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    /**
+     * Obtiene la capacidad máxima de la cinta transportadora.
+     *
+     * @return capacidad máxima.
+     */
+    public int getCapacidad() {
+        return capacidad;
+    }
+
 }
